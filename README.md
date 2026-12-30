@@ -9,6 +9,8 @@ A clean, beginner-friendly UI and API automation framework built with **Playwrig
 - Page Object Model for maintainable tests
 - API testing with Playwright's request context
 - HTML test reports with pytest-html
+- Extent Report style dashboard (`utils/extent_report.py`) generated
+  automatically after every Pytest and Behave run
 - Screenshots on failure
 - Environment-based configuration with `.env`
 - Parallel test execution support with pytest-xdist
@@ -81,6 +83,18 @@ behave features/login.feature   # run one feature
 behave --tags=@smoke            # run smoke scenarios only
 HEADLESS=false behave           # run with visible browser
 ```
+
+## Extent Report
+
+An Extent-style HTML report is generated automatically after each run —
+no extra command or dependency needed:
+
+- Pytest run → `reports/extent-report.html`
+- Behave (BDD) run → `reports/extent-bdd-report.html`
+
+The report shows total / passed / failed / skipped counts, pass-rate bar,
+and a detailed table with each test's status, duration, BDD steps and
+error details for failures. Open the HTML file in any browser to view it.
 
 ## Tech Stack
 

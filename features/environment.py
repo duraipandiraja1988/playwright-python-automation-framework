@@ -4,6 +4,10 @@ import os
 
 from playwright.sync_api import sync_playwright
 
+from utils.extent_report import ExtentReport
+
+_extent = ExtentReport(title="Cucumber BDD Automation Report")
+
 
 def before_scenario(context, scenario):
     context.playwright = sync_playwright().start()
@@ -24,3 +28,19 @@ def after_scenario(context, scenario):
     context.browser_context.close()
     context.browser.close()
     context.playwright.stop()
+    status = "pass" if scenario.status == "passed" else "fail"
+    steps = [
+        f"{step.keyword} {step.name} — {step.status}"
+        for step in scenario.steps
+    ]
+    _extent.add_test(
+        name=f"{scenario.feature.name}: {scenario.name}",
+        status=status,
+        duration=scenario.duration,
+        steps=steps,
+    )
+
+
+def after_all(context):
+    path = _extent.generate("reports/extent-bdd-report.html")
+    print(f"\nExtent BDD report generated: {path}")
