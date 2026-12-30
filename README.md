@@ -5,6 +5,7 @@ A clean, beginner-friendly UI and API automation framework built with **Playwrig
 ## Features
 
 - UI automation with Playwright (Chromium, Firefox, WebKit)
+- BDD with Cucumber-style Gherkin feature files, run by Behave
 - Page Object Model for maintainable tests
 - API testing with Playwright's request context
 - HTML test reports with pytest-html
@@ -16,9 +17,17 @@ A clean, beginner-friendly UI and API automation framework built with **Playwrig
 
 ```text
 playwright-python-automation-framework/
+├── features/                  # Cucumber / BDD sample project
+│   ├── cart.feature
+│   ├── environment.py         # Behave hooks (browser setup/teardown)
+│   ├── login.feature
+│   └── steps/
+│       ├── cart_steps.py
+│       └── login_steps.py
 ├── pages/
 │   ├── __init__.py
 │   ├── base_page.py
+│   ├── inventory_page.py
 │   └── login_page.py
 ├── tests/
 │   ├── __init__.py
@@ -60,6 +69,19 @@ pytest -n auto                  # run in parallel
 pytest --html=reports/report.html --self-contained-html
 ```
 
+## Run BDD (Cucumber) Tests
+
+Feature files are written in Gherkin (`features/*.feature`). Step definitions
+in `features/steps/` call Page Objects in `pages/` — locators never live in
+step definitions.
+
+```bash
+behave                          # run all feature files
+behave features/login.feature   # run one feature
+behave --tags=@smoke            # run smoke scenarios only
+HEADLESS=false behave           # run with visible browser
+```
+
 ## Tech Stack
 
 - Python 3.10+
@@ -68,6 +90,7 @@ pytest --html=reports/report.html --self-contained-html
 - pytest-html
 - pytest-xdist
 - python-dotenv
+- Behave (Cucumber BDD for Python)
 
 ## Author
 
